@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="مساعد تسوق صوتي تفاعلي - تجربة Luna AI Assistant">
+  <title>Luna AI — مساعد التسوق الذكي</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Luna AI">
+        <span class="brand-mark">L</span><span>Luna <b>AI</b></span>
+      </a>
+      <span class="demo-tag">نسخة تجريبية مستقلة</span>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow">رفيق التسوق الذكي</p>
+        <h1>أهلاً بك، أنا <span>لونا</span></h1>
+        <p class="lead">أقدر أسمعك، أفهم طلبك، وأساعدك تختار المنتج المناسب. ابدأ بالكلام أو اكتب لي.</p>
+        <div class="status-line"><i id="statusDot"></i><span id="statusText">جاهزة لمساعدتك</span></div>
+      </div>
+
+      <section class="assistant-card" aria-label="المساعدة الصوتية">
+        <div class="avatar-stage" id="avatarStage" data-state="idle">
+          <div class="halo"></div>
+          <div class="avatar">
+            <div class="hair hair-back"></div>
+            <div class="neck"></div>
+            <div class="face">
+              <div class="hair hair-top"></div>
+              <div class="brow brow-left"></div><div class="brow brow-right"></div>
+              <div class="eye eye-left"><i></i></div><div class="eye eye-right"><i></i></div>
+              <div class="cheek cheek-left"></div><div class="cheek cheek-right"></div>
+              <div class="nose"></div><div class="mouth" id="mouth"></div>
+            </div>
+            <div class="body"><span class="collar"></span></div>
+          </div>
+          <span class="state-chip" id="stateChip">في انتظارك</span>
+        </div>
+        <div class="voice-controls">
+          <button class="mic-button" id="micButton" type="button" aria-label="ابدأ التحدث"><span class="mic-icon">🎙</span></button>
+          <div class="voice-copy"><strong id="voiceTitle">تحدثي مع لونا</strong><small id="voiceHint">اضغطي على الميكروفون وابدئي كلامك</small></div>
+          <button class="sound-button" id="soundButton" type="button" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+        </div>
+        <p class="compat-note" id="compatNote">الصوت يعتمد على دعم المتصفح؛ إذا لم يعمل الميكروفون يمكنك الكتابة.</p>
+      </section>
+    </section>
+
+    <section class="conversation">
+      <div class="section-heading"><div><p class="eyebrow">المحادثة</p><h2>كيف أقدر أساعدك؟</h2></div><button id="clearButton" class="text-button" type="button">محادثة جديدة</button></div>
+      <div class="messages" id="messages" aria-live="polite">
+        <article class="message assistant-message"><span class="message-avatar">L</span><div><small>لونا</small><p>أهلاً وسهلاً! قولي لي إيش تدوري عليه، مثلاً: أبي حقيبة سوداء أو اقترحي لي هدية.</p></div></article>
+      </div>
+      <form class="composer" id="chatForm">
+        <input id="chatInput" type="text" autocomplete="off" placeholder="اكتبي رسالتك هنا..." aria-label="رسالتك">
+        <button type="submit">إرسال</button>
+      </form>
+    </section>
+
+    <section class="catalog-section">
+      <div class="section-heading"><div><p class="eyebrow">كتالوج تجريبي</p><h2>منتجات ممكن تعجبك</h2></div><span class="demo-tag">بيانات غير حقيقية</span></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+    <footer>هذه تجربة مستقلة عن متجر Luna الحقيقي. المنتجات والسلة تجريبية ولا يتم إرسال طلبات فعلية.</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
